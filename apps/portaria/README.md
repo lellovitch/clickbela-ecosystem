@@ -29,6 +29,18 @@ externo: só um vetor de 128 números é enviado ao servidor para comparação.
 
 ## Como rodar
 
+### No Windows (jeito mais fácil)
+
+1. Instale o **Node.js LTS** (22 ou mais novo) em <https://nodejs.org>.
+2. Baixe o projeto: no GitHub, abra a branch do piloto e use **Code › Download ZIP**. Descompacte numa pasta
+   (ex.: `C:\Portaria`).
+3. Entre em `apps\portaria` e dê dois cliques em **`iniciar-windows.bat`**.
+4. O navegador abre em `http://localhost:3100`. No primeiro acesso, crie a conta do gestor.
+
+Para desligar, feche a janela preta. Faça cópia de segurança da pasta `apps\portaria\data`.
+
+### Pela linha de comando
+
 Requisitos: **Node.js 22.5 ou mais novo** e pnpm.
 
 ```bash
