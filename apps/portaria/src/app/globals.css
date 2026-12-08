@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eef7f6;
+  --color-brand-100: #d5ecea;
+  --color-brand-500: #14857a;
+  --color-brand-600: #0f6e65;
+  --color-brand-700: #0c5852;
+  --color-brand-900: #0a2f2c;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  background: #f4f6f8;
+  color: #0f172a;
+}
+
+/* Proteção contra cópia: dados de pessoas não podem ser selecionados nem arrastados. */
+.protegido,
+.protegido * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.protegido img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.protegido input,
+.protegido textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Impressão bloqueada dentro do sistema. */
+@media print {
+  .area-sistema {
+    display: none !important;
+  }
+  body::after {
+    content: "Impressão desativada por segurança (LGPD).";
+    display: block;
+    padding: 2rem;
+    font-size: 1.25rem;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+@utility btn-ghost {
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+@utility input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] outline-none placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium text-slate-700;
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
