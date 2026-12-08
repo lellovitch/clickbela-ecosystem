@@ -184,8 +184,6 @@ function validate(input: PessoaInput, excludeId?: number): { cpf: string; tel: s
   if (tel && (tel.length < 10 || tel.length > 11)) throw new HttpError(400, "Telefone deve ter DDD + número.");
   const placa = normalizePlate(input.placa);
   if (placa && !PLACA_RE.test(placa)) throw new HttpError(400, "Placa inválida (ex.: ABC1D23 ou ABC1234).");
-  if (input.tipo === "morador" && !input.unidade?.trim())
-    throw new HttpError(400, "Informe a unidade do morador.");
   if (cpf) {
     const dup = db().prepare("SELECT id, nome FROM pessoas WHERE cpf_hash = ? AND id != ?").get(blindIndex(cpf), excludeId ?? -1) as
       | { id: number; nome: string }
@@ -381,7 +379,7 @@ export function housekeeping(force = false) {
   const limite = t - getConfigNum("retencao_dias") * 24 * 60 * 60 * 1000;
   const velhos = d
     .prepare(
-      `SELECT id FROM pessoas WHERE tipo IN ('visitante','prestador') AND restrito = 0
+      `SELECT id FROM pessoas WHERE tipo IN ('visitante','convidado','prestador') AND restrito = 0
        AND COALESCE(ultimo_acesso, criado_em) < ?
        AND NOT EXISTS (SELECT 1 FROM visitas v WHERE v.pessoa_id = pessoas.id AND v.status IN ('dentro','aguardando','autorizada'))`,
     )

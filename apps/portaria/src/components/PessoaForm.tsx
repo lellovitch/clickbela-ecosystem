@@ -196,8 +196,8 @@ export default function PessoaForm({
           </select>
         </div>
         <div>
-          <label className="label">{f.tipo === "morador" ? "Unidade *" : "Unidade / destino habitual"}</label>
-          <input className="input" placeholder="Ex.: Bloco B, ap. 302" value={f.unidade} onChange={set("unidade")} required={f.tipo === "morador"} />
+          <label className="label">Família / vínculo</label>
+          <input className="input" placeholder="Ex.: Família Levy, coral, diretoria" value={f.unidade} onChange={set("unidade")} />
         </div>
         {(f.tipo === "prestador" || f.tipo === "funcionario") && (
           <div className="sm:col-span-2">
@@ -244,8 +244,9 @@ export default function PessoaForm({
         <label className="card flex cursor-pointer items-start gap-3 p-4">
           <input type="checkbox" className="mt-1 h-5 w-5 accent-brand-600" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
           <span className="text-sm">
-            <strong>Consentimento (LGPD):</strong> informei à pessoa que a foto e a biometria facial serão usadas somente para o controle de acesso deste
-            local, e ela autorizou. Ela pode pedir a exclusão a qualquer momento.
+            <strong>Consentimento (LGPD):</strong> informei à pessoa que a foto, a biometria facial e o registro de entradas serão usados somente para a
+            segurança da sinagoga, e ela autorizou. Como o cadastro revela vínculo religioso (dado sensível na LGPD), ele não é compartilhado com
+            ninguém. A pessoa pode pedir a exclusão a qualquer momento.
           </span>
         </label>
       )}

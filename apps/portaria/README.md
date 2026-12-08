@@ -1,8 +1,13 @@
 # Portaria Segura — piloto
 
-Sistema de portaria para condomínio: cadastro de visitantes, prestadores, moradores e funcionários, busca rápida
-(nome, CPF, telefone, placa ou **rosto**), controle de entrada e saída, autorização do morador por link,
-níveis de acesso e proteção contra cópia de dados.
+Sistema de portaria e segurança para sinagoga: cadastro de membros da comunidade, visitantes, convidados de
+eventos, prestadores e funcionários/voluntários, busca rápida (nome, CPF, telefone, placa ou **rosto**), controle
+de entrada e saída, confirmação do convidado por quem convidou (link), níveis de acesso e proteção contra cópia de
+dados.
+
+> **Dado sensível.** Um cadastro de sinagoga revela vínculo religioso, que a LGPD trata como dado sensível
+> (art. 5º, II). Além disso, a lista de frequentadores é um alvo. Por isso: nada sai do sistema (sem exportação),
+> dados cifrados, acesso por perfil e auditoria de cada consulta.
 
 ## O que tem nesta versão
 
@@ -11,13 +16,13 @@ níveis de acesso e proteção contra cópia de dados.
 | **Busca** | Uma caixa só: nome (3+ letras), CPF ou telefone completo, placa. Mostra no máximo 8 resultados e nunca lista a base inteira. |
 | **Busca facial** | A câmera lê o rosto e compara **somente com os cadastros deste local**. Com a prova de vida ligada, a pessoa vira o rosto para os lados, assim uma foto ou uma tela não engana a câmera. |
 | **Cadastro** | Foto do rosto, dados, consentimento LGPD. Avisa se o rosto já está cadastrado e recusa CPF duplicado. Pode **conferir o rosto com a foto do RG/CNH** (a foto do documento não é guardada). |
-| **Entrada** | "Liberada pelo interfone" (registra quem autorizou) ou "Pedir ao morador por link" (WhatsApp). O morador vê só o primeiro nome e a foto, e toca em Autorizo ou Não autorizo. |
+| **Entrada** | "Liberada pela segurança/secretaria" (registra quem autorizou e o motivo/evento) ou "Confirmar com quem convidou" (link pelo WhatsApp). Quem convidou vê só o primeiro nome e a foto, e toca em Confirmo ou Não conheço. |
 | **Restrição** | O supervisor marca a pessoa como restrita, com motivo. A busca e a leitura facial mostram um alerta vermelho e o porteiro não consegue liberar a entrada. |
-| **Níveis** | **Porteiro:** cadastra, busca, registra entrada e saída, vê CPF e telefone mascarados. **Supervisor:** mais edição, restrições, histórico e "ver dados completos" (pede motivo e fica registrado). **Gestor:** mais usuários, aparelhos, auditoria, configurações e exclusão. |
+| **Níveis** | **Portaria/Segurança:** cadastra, busca, registra entrada e saída, vê CPF e telefone mascarados. **Coordenador de segurança:** mais edição, restrições, histórico e "ver dados completos" (pede motivo e fica registrado). **Gestor/Diretoria:** mais usuários, aparelhos, auditoria, configurações e exclusão. |
 | **Proteção contra cópia** | Sem exportar nem imprimir, sem selecionar ou copiar texto, marca d'água com nome do operador e horário, limite de consultas por minuto (com alerta), sessão que expira por inatividade, aprovação de aparelhos (opcional). |
 | **Auditoria** | Cada busca, cadastro aberto, dado revelado, entrada e saída fica registrado com usuário, aparelho e IP, por 1 ano. |
 | **Criptografia** | CPF, RG, telefone, fotos e biometria ficam cifrados no banco (AES-256-GCM). A busca por CPF e telefone usa um índice cifrado (HMAC), sem guardar o número em texto puro. |
-| **LGPD** | Consentimento registrado, exclusão a pedido do titular e limpeza automática de visitantes e prestadores sem acesso há X dias (padrão: 180). |
+| **LGPD** | Consentimento registrado, exclusão a pedido do titular e limpeza automática de visitantes, convidados e prestadores sem acesso há X dias (padrão: 180). Membros, funcionários e restritos não são apagados automaticamente. |
 
 O reconhecimento facial roda **no navegador** do tablet ou computador. A imagem não vai para nenhum serviço
 externo: só um vetor de 128 números é enviado ao servidor para comparação.
@@ -34,7 +39,7 @@ PORTARIA_SECRET="uma-frase-longa-e-secreta-com-32-caracteres-ou-mais" pnpm start
 ```
 
 Abra `http://localhost:3100`. No primeiro acesso o sistema pede para criar a conta do **gestor**. Depois, em
-**Usuários e aparelhos**, crie os porteiros.
+**Usuários e aparelhos**, crie as contas da equipe de segurança.
 
 ### Variáveis
 
@@ -58,8 +63,11 @@ Os navegadores só liberam a câmera em `https://` ou em `localhost`. Para o pil
 
 - Ligue **Só aparelhos aprovados** depois de entrar uma vez em cada aparelho da portaria e aprová-lo.
 - Deixe a **prova de vida** ligada.
-- Coloque um aviso visível na portaria: *"Este local usa reconhecimento facial para controle de acesso. Seus dados
-  são tratados conforme a LGPD. Para pedir a exclusão, fale com a administração."*
+- Coloque um aviso visível na entrada: *"Por segurança, esta sinagoga usa reconhecimento facial no controle de
+  acesso. Seus dados são tratados conforme a LGPD e não são compartilhados. Para pedir a exclusão, fale com a
+  secretaria."*
+- Guarde o servidor em local fechado e ative a criptografia de disco: o nome das pessoas fica legível no banco
+  para a busca funcionar.
 
 ## Testes
 

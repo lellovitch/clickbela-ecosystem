@@ -151,9 +151,9 @@ function Visitas({ inicial }: { inicial: Visita[] }) {
                     {v.anfitriao ? ` · ${v.anfitriao}` : ""} · {timeAgo(v.criado_em)}
                   </div>
                   <div className="mt-1 text-xs font-semibold">
-                    {v.status === "aguardando" && <span className="text-amber-600">Aguardando resposta do morador</span>}
-                    {v.status === "autorizada" && <span className="text-emerald-700">Autorizada por {v.autorizado_por}</span>}
-                    {v.status === "negada" && <span className="text-red-700">Entrada NEGADA por {v.autorizado_por}</span>}
+                    {v.status === "aguardando" && <span className="text-amber-600">Aguardando confirmação de quem convidou</span>}
+                    {v.status === "autorizada" && <span className="text-emerald-700">Confirmada por {v.autorizado_por}</span>}
+                    {v.status === "negada" && <span className="text-red-700">NÃO confirmada por {v.autorizado_por}</span>}
                   </div>
                 </div>
                 <div className="flex shrink-0 flex-col gap-1.5">
@@ -205,10 +205,10 @@ function Visitas({ inicial }: { inicial: Visita[] }) {
 
 export function CopyLink({ link }: { link: string }) {
   const [ok, setOk] = useState(false);
-  const msg = `Olá! A portaria pede sua autorização para uma visita. Responda por este link: ${link}`;
+  const msg = `Olá! A segurança da sinagoga pede que você confirme a chegada de um convidado seu. Responda por este link: ${link}`;
   return (
     <div className="space-y-2 rounded-xl border border-brand-100 bg-brand-50 p-3">
-      <p className="text-sm font-medium text-brand-900">Envie este link ao morador (vale por 2 horas):</p>
+      <p className="text-sm font-medium text-brand-900">Envie este link para quem convidou (vale por 2 horas):</p>
       <div className="flex gap-2">
         <input readOnly className="input text-xs" value={link} onFocus={(e) => e.target.select()} />
         <button

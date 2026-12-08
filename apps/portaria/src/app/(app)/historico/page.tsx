@@ -27,7 +27,7 @@ export default async function HistoricoPage({ searchParams }: { searchParams: Pr
           <thead className="text-left text-xs uppercase text-slate-400">
             <tr>
               <th className="p-2">Pessoa</th>
-              <th className="p-2">Destino</th>
+              <th className="p-2">Motivo</th>
               <th className="p-2">Situação</th>
               <th className="p-2">Autorizado por</th>
               <th className="p-2">Entrada</th>

@@ -248,11 +248,11 @@ export function Config({ inicial }: { inicial: Cfg }) {
       <section className="card space-y-3 p-4">
         <h2 className="font-bold">LGPD</h2>
         <div className="max-w-xs">
-          <label className="label">Excluir visitantes e prestadores sem acesso há (dias)</label>
+          <label className="label">Excluir visitantes, convidados e prestadores sem acesso há (dias)</label>
           <input className="input" type="number" min={30} max={1825} value={c.retencao_dias} onChange={set("retencao_dias")} />
         </div>
         <p className="text-sm text-slate-500">
-          Moradores, funcionários e pessoas com restrição não são excluídos automaticamente. A limpeza roda sozinha a cada 6 horas.
+          Membros da comunidade, funcionários e pessoas com restrição não são excluídos automaticamente. A limpeza roda sozinha a cada 6 horas.
         </p>
         <button type="button" className="btn-ghost" onClick={limpar}>
           Rodar limpeza agora

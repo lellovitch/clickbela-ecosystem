@@ -85,17 +85,18 @@ export function timeAgo(ms: number | null | undefined): string {
 }
 
 export const TIPOS = {
+  membro: "Membro da comunidade",
   visitante: "Visitante",
+  convidado: "Convidado de evento",
   prestador: "Prestador de serviço",
-  morador: "Morador",
-  funcionario: "Funcionário",
+  funcionario: "Funcionário / voluntário",
 } as const;
 export type Tipo = keyof typeof TIPOS;
 
 export const PAPEIS = {
-  porteiro: "Porteiro",
-  supervisor: "Supervisor",
-  gestor: "Gestor / Síndico",
+  porteiro: "Portaria / Segurança",
+  supervisor: "Coordenador de segurança",
+  gestor: "Gestor / Diretoria",
 } as const;
 export type Papel = keyof typeof PAPEIS;
 

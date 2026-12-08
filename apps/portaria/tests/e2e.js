@@ -27,7 +27,7 @@ async function login(p, u, s) {
   await g.goto(URL);
   await g.waitForURL(/configurar/);
   const inputs = g.locator('form input');
-  await inputs.nth(0).fill('Residencial Jardins');
+  await inputs.nth(0).fill('Sinagoga da Comunidade');
   await inputs.nth(1).fill('Ana Gestora');
   await inputs.nth(2).fill('ana');
   await inputs.nth(3).fill('Gestora2026');
@@ -67,7 +67,7 @@ async function login(p, u, s) {
   log('documento:', docMsg);
   await fillByLabel('Nome completo', 'Maria Aparecida Teste');
   await fillByLabel('Tipo', 'visitante');
-  await fillByLabel('Unidade', 'Bloco B, ap. 302');
+  await fillByLabel('Família / vínculo', 'Família Levy');
   await fillByLabel('CPF', '529.982.247-25');
   await fillByLabel('Telefone', '(11) 98765-4321');
   await fillByLabel('Placa', 'abc1d23');
@@ -157,20 +157,21 @@ async function login(p, u, s) {
 
   // 7. autorização por link
   await g.goto(mariaUrl);
-  await g.click('button:has-text("Pedir ao morador por link")');
-  await g.fill('input[placeholder="Nome do morador"]', 'Sra. Helena');
+  await g.click('button:has-text("Confirmar com quem convidou")');
+  await g.fill('input[placeholder^="Ex.: Kabalat"]', 'Kabalat Shabat');
+  await g.fill('input[placeholder^="Ex.: Rabino"]', 'Sra. Helena');
   await g.click('button:has-text("Gerar link")');
   const link = await g.locator('input[readonly]').inputValue();
   log('link gerado', link.replace(/[^/]+$/, '…'));
   const m = await (await browser.newContext({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1 })).newPage();
   await m.goto(link);
   await shot(m, '09-morador');
-  await m.fill('input[placeholder="Quem está autorizando"]', 'Helena');
-  await m.getByRole('button', { name: 'Autorizo', exact: true }).click();
-  await m.waitForSelector('text=Entrada autorizada');
-  log('morador autorizou');
+  await m.fill('input[placeholder="Quem está confirmando"]', 'Helena');
+  await m.getByRole('button', { name: 'Confirmo', exact: true }).click();
+  await m.waitForSelector('text=Entrada confirmada');
+  log('quem convidou confirmou');
   await g.goto(URL + '/');
-  await g.waitForSelector('text=Autorizada por Helena');
+  await g.waitForSelector('text=Confirmada por Helena');
   await shot(g, '10-painel-autorizada');
   await g.click('button:has-text("Liberar")');
   await g.waitForSelector('button:has-text("Saída")');

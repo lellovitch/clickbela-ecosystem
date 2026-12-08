@@ -65,8 +65,8 @@ export function RegistrarVisita({ pessoaId, unidadePadrao, restrito, podeLiberar
       <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 text-sm font-semibold">
         {(
           [
-            ["direto", "Liberada (interfone/presencial)"],
-            ["link", "Pedir ao morador por link"],
+            ["direto", "Liberada pela segurança/secretaria"],
+            ["link", "Confirmar com quem convidou (link)"],
           ] as const
         ).map(([k, t]) => (
           <button
@@ -84,12 +84,12 @@ export function RegistrarVisita({ pessoaId, unidadePadrao, restrito, podeLiberar
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label className="label">Unidade / destino *</label>
-          <input className="input" value={unidade} onChange={(e) => setUnidade(e.target.value)} placeholder="Ex.: Bloco B, ap. 302" required />
+          <label className="label">Motivo / evento *</label>
+          <input className="input" value={unidade} onChange={(e) => setUnidade(e.target.value)} placeholder="Ex.: Kabalat Shabat, Bar Mitzvá, reunião com o rabino" required />
         </div>
         <div>
-          <label className="label">Vai falar com</label>
-          <input className="input" value={anfitriao} onChange={(e) => setAnfitriao(e.target.value)} placeholder="Nome do morador" />
+          <label className="label">Quem recebe / convidou</label>
+          <input className="input" value={anfitriao} onChange={(e) => setAnfitriao(e.target.value)} placeholder="Ex.: Rabino, secretaria, Sr. David Levy" />
         </div>
         {modo === "direto" && (
           <div className="sm:col-span-2">
@@ -98,7 +98,7 @@ export function RegistrarVisita({ pessoaId, unidadePadrao, restrito, podeLiberar
               className="input"
               value={autorizadoPor}
               onChange={(e) => setAutorizadoPor(e.target.value)}
-              placeholder="Ex.: Sra. Ana pelo interfone"
+              placeholder="Ex.: Secretaria por telefone; reconhecido pelo coordenador"
               required
             />
           </div>
@@ -110,7 +110,7 @@ export function RegistrarVisita({ pessoaId, unidadePadrao, restrito, podeLiberar
       ) : (
         <button className="btn-primary w-full py-3" disabled={busy}>
           {busy ? <Loader2 size={16} className="animate-spin" /> : modo === "direto" ? <DoorOpen size={18} /> : <Send size={18} />}
-          {modo === "direto" ? "Registrar entrada" : "Gerar link de autorização"}
+          {modo === "direto" ? "Registrar entrada" : "Gerar link de confirmação"}
         </button>
       )}
     </form>
@@ -148,7 +148,7 @@ export function RevelarDados({ pessoaId }: { pessoaId: number }) {
         run(async () => setDados(await api(`/api/pessoas/${pessoaId}/revelar`, { body: { motivo } })));
       }}
     >
-      <input className="input" placeholder="Motivo (ex.: confirmar identidade com o morador)" value={motivo} onChange={(e) => setMotivo(e.target.value)} required minLength={5} />
+      <input className="input" placeholder="Motivo (ex.: confirmar identidade com a secretaria)" value={motivo} onChange={(e) => setMotivo(e.target.value)} required minLength={5} />
       <Erro msg={erro} />
       <button className="btn-primary px-3 py-1.5" disabled={busy}>
         Mostrar

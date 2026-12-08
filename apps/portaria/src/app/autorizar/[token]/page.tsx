@@ -5,9 +5,9 @@ import { TIPOS, type Tipo } from "@/lib/format";
 import { visitaPorToken } from "@/lib/visitas";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Autorizar visita", robots: { index: false } };
+export const metadata = { title: "Confirmar convidado", robots: { index: false } };
 
-// Página aberta pelo morador, sem login: mostra o mínimo necessário para reconhecer o visitante.
+// Página aberta por quem convidou, sem login: mostra o mínimo necessário para reconhecer o visitante.
 export default async function AutorizarPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   const v = visitaPorToken(token);

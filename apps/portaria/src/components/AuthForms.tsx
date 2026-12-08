@@ -103,11 +103,11 @@ export function SetupForm() {
   return (
     <form onSubmit={submit} className="space-y-3.5">
       <div>
-        <label className="label">Nome do local</label>
-        <input className="input" placeholder="Ex.: Residencial Jardins" value={f.local} onChange={set("local")} required />
+        <label className="label">Nome da sinagoga</label>
+        <input className="input" placeholder="Ex.: Sinagoga da Comunidade" value={f.local} onChange={set("local")} required />
       </div>
       <div>
-        <label className="label">Seu nome (gestor/síndico)</label>
+        <label className="label">Seu nome (gestor/diretoria)</label>
         <input className="input" value={f.nome} onChange={set("nome")} required />
       </div>
       <div>

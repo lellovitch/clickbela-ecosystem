@@ -53,7 +53,7 @@ export default async function PessoaPage({ params, searchParams }: { params: Pro
           </div>
           <StatusChips p={p} />
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1.5 pt-1 text-sm sm:grid-cols-3">
-            <Info k="Unidade" v={p.unidade} />
+            <Info k="Família / vínculo" v={p.unidade} />
             <Info k="Empresa" v={p.empresa} />
             <Info k="CPF" v={p.cpf} />
             <Info k="RG" v={p.rg} />
@@ -120,7 +120,7 @@ export default async function PessoaPage({ params, searchParams }: { params: Pro
             </Link>
           </p>
         ) : (
-          <RegistrarVisita pessoaId={p.id} unidadePadrao={p.unidade ?? ""} restrito={p.restrito} podeLiberarRestrito={sup} />
+          <RegistrarVisita pessoaId={p.id} unidadePadrao="" restrito={p.restrito} podeLiberarRestrito={sup} />
         )}
       </section>
 
@@ -134,7 +134,7 @@ export default async function PessoaPage({ params, searchParams }: { params: Pro
               <thead className="text-left text-xs uppercase text-slate-400">
                 <tr>
                   <th className="py-1.5 pr-3">Data</th>
-                  <th className="pr-3">Destino</th>
+                  <th className="pr-3">Motivo</th>
                   <th className="pr-3">Situação</th>
                   <th className="pr-3">Autorizado por</th>
                   <th>Saída</th>

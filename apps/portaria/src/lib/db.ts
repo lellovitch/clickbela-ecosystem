@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS pessoas (
   id INTEGER PRIMARY KEY,
   nome TEXT NOT NULL,
   nome_busca TEXT NOT NULL,
-  tipo TEXT NOT NULL CHECK (tipo IN ('visitante','prestador','morador','funcionario')),
+  tipo TEXT NOT NULL CHECK (tipo IN ('membro','visitante','convidado','prestador','funcionario')),
   unidade TEXT,
   empresa TEXT,
   cpf_enc TEXT,
@@ -148,7 +148,7 @@ export function tx<T>(fn: () => T): T {
 
 // ---- Configurações ----
 export const DEFAULT_CONFIG = {
-  nome_local: "Condomínio",
+  nome_local: "Sinagoga",
   retencao_dias: "180",
   exigir_dispositivo: "0",
   prova_de_vida: "1",

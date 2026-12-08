@@ -22,7 +22,7 @@ export type Visita = {
 };
 
 export const STATUS_LABEL: Record<Visita["status"], string> = {
-  aguardando: "Aguardando morador",
+  aguardando: "Aguardando confirmação",
   autorizada: "Autorizada",
   negada: "Negada",
   dentro: "Dentro",
@@ -61,10 +61,10 @@ function assertNotRestrito(pessoaId: number, ctx: Ctx) {
     throw new HttpError(403, "Pessoa com restrição: chame o supervisor para liberar.");
 }
 
-/** Entrada direta (liberada pelo interfone ou presencialmente). */
+/** Entrada direta (liberada pela segurança, secretaria ou por telefone). */
 export function registrarEntrada(ctx: Ctx, pessoaId: number, unidade: string, anfitriao: string, autorizadoPor: string) {
-  if (!unidade.trim()) throw new HttpError(400, "Informe a unidade ou o destino.");
-  if (!autorizadoPor.trim()) throw new HttpError(400, "Informe quem autorizou (ex.: morador pelo interfone).");
+  if (!unidade.trim()) throw new HttpError(400, "Informe o motivo ou o evento.");
+  if (!autorizadoPor.trim()) throw new HttpError(400, "Informe quem autorizou (ex.: secretaria por telefone).");
   assertNotRestrito(pessoaId, ctx);
   const aberta = db().prepare("SELECT id FROM visitas WHERE pessoa_id = ? AND status = 'dentro'").get(pessoaId);
   if (aberta) throw new HttpError(409, "Esta pessoa já está registrada como dentro.");
@@ -80,9 +80,9 @@ export function registrarEntrada(ctx: Ctx, pessoaId: number, unidade: string, an
   return Number(r.lastInsertRowid);
 }
 
-/** Cria um pedido de autorização e devolve o link para enviar ao morador. */
+/** Cria um pedido de confirmação e devolve o link para enviar a quem convidou. */
 export function pedirAutorizacao(ctx: Ctx, pessoaId: number, unidade: string, anfitriao: string) {
-  if (!unidade.trim()) throw new HttpError(400, "Informe a unidade ou o destino.");
+  if (!unidade.trim()) throw new HttpError(400, "Informe o motivo ou o evento.");
   assertNotRestrito(pessoaId, ctx);
   const token = randomToken(18);
   const t = now();
@@ -103,7 +103,7 @@ export function liberarAutorizada(ctx: Ctx, visitaId: number) {
   const t = now();
   db().prepare("UPDATE visitas SET status = 'dentro', entrada_em = ? WHERE id = ?").run(t, visitaId);
   db().prepare("UPDATE pessoas SET ultimo_acesso = ? WHERE id = ?").run(t, v.pessoa_id);
-  audit(ctx, "entrada", { pessoaId: v.pessoa_id, detalhe: `${v.unidade} — autorizado pelo morador (${v.autorizado_por ?? "link"})` });
+  audit(ctx, "entrada", { pessoaId: v.pessoa_id, detalhe: `${v.unidade} — confirmado por ${v.autorizado_por ?? "link"}` });
 }
 
 export function registrarSaida(ctx: Ctx, visitaId: number) {
@@ -122,7 +122,7 @@ export function cancelarVisita(ctx: Ctx, visitaId: number) {
   audit(ctx, "autorizacao_resposta", { pessoaId: v.pessoa_id, detalhe: "Pedido cancelado pela portaria" });
 }
 
-// ---- Página pública do morador (sem login, só com o link) ----
+// ---- Página pública de quem convidou (sem login, só com o link) ----
 export function visitaPorToken(token: string) {
   const v = db()
     .prepare(
@@ -145,7 +145,7 @@ export function visitaPorToken(token: string) {
     | undefined;
   if (!v) return null;
   const expirada = v.status === "aguardando" && v.token_expira < now();
-  // O morador vê só o primeiro nome e a foto: o suficiente para reconhecer o visitante.
+  // Quem convidou vê só o primeiro nome e a foto: o suficiente para reconhecer o visitante.
   return {
     id: v.id,
     status: expirada ? ("expirada" as const) : v.status,
@@ -160,19 +160,19 @@ export function visitaPorToken(token: string) {
   };
 }
 
-export function responderPorToken(token: string, autorizar: boolean, nomeMorador: string, ip: string) {
+export function responderPorToken(token: string, autorizar: boolean, nomeAnfitriao: string, ip: string) {
   const v = db().prepare("SELECT id, pessoa_id, status, token_expira FROM visitas WHERE token_hash = ?").get(sha256(token)) as
     | { id: number; pessoa_id: number; status: string; token_expira: number }
     | undefined;
   if (!v) throw new HttpError(404, "Link inválido.");
   if (v.status !== "aguardando" || v.token_expira < now()) throw new HttpError(409, "Este pedido já foi respondido ou expirou.");
-  const quem = nomeMorador.trim().slice(0, 60) || "morador (link)";
+  const quem = nomeAnfitriao.trim().slice(0, 60) || "anfitrião (link)";
   db()
     .prepare("UPDATE visitas SET status = ?, autorizado_por = ?, resposta_em = ? WHERE id = ?")
     .run(autorizar ? "autorizada" : "negada", quem, now(), v.id);
-  audit({ user: { id: 0, nome: `Morador: ${quem}`, login: "", papel: "porteiro" }, deviceId: null, ip }, "autorizacao_resposta", {
+  audit({ user: { id: 0, nome: `Anfitrião: ${quem}`, login: "", papel: "porteiro" }, deviceId: null, ip }, "autorizacao_resposta", {
     pessoaId: v.pessoa_id,
-    detalhe: autorizar ? "Autorizou a entrada" : "Negou a entrada",
+    detalhe: autorizar ? "Confirmou a entrada" : "Não confirmou a entrada",
   });
 }
 
